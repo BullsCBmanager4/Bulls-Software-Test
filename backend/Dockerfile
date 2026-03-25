@@ -11,4 +11,5 @@ COPY src ./src
 COPY db ./db
 COPY package.json ./package.json
 EXPOSE 4000
-CMD ["node", "src/server.js"]
+# Render (and some PaaS) pass Start/Docker Command as a single argv; use shell for `&&`.
+CMD ["sh", "-c", "npm run db:migrate && node src/server.js"]

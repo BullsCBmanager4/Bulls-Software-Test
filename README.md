@@ -72,6 +72,10 @@ The frontend container serves static files via Nginx and proxies `/api` to backe
 This repo now includes `render.yaml` (Blueprint).  
 In Render, choose **New +** -> **Blueprint** -> connect this repository -> deploy.
 
+If you use a **Docker** web service on Render and override the start command, always wrap chained commands:  
+`sh -c "npm run db:migrate && node src/server.js"` — otherwise you get `not found` (exit 127).  
+The backend `Dockerfile` already uses this pattern in `CMD`.
+
 Blueprint provisions in one click:
 
 - PostgreSQL database
